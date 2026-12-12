@@ -1,0 +1,15 @@
+{
+  "spotless": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./gradlew spotlessApply -q",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}
