@@ -147,7 +147,7 @@ core/
 benchmark/              Baseline Profile üretimi, açılış ve kaydırma ölçümü
 build-logic/            convention plugin'ler
 contract/               web'den dışa aktarılan içerik ve parite vakaları
-docs/                   plan, CI, sürüm, workshop, Play belgeleri, tasarım
+docs/                   plan, CI, sürüm, workshop, Play belgeleri, tasarım, workshop
 napsam-ajan-skill-paketi.zip   kod ajanları (.agents/agents/) ve skill'ler (.agents/skills/)
 ```
 
@@ -310,12 +310,37 @@ flowchart LR
 KVKK aydınlatma metni uygulamada **Gizlilik** ekranında ve [web'de](https://napsam.vercel.app/gizlilik/)
 bulunur. Play Data Safety taslağı: [`docs/play/data-safety.md`](docs/play/data-safety.md).
 
+## Workshop: ajan disiplini
+
+Bu uygulama baştan sona bir kod ajanıyla, tek bir spesifikasyonla yazıldı. **DevFest 2026** konuşmam
+“AI Kod Yazıyor, Peki Kuralları Kim Koyuyor?” bu repoyu anlatır; workshop bölümünde aynı disiplin adım adım kurulur.
+
+| Adım | Ne kurulur |
+|---|---|
+| 01 | `AGENTS.md`: spec'ten en fazla 40 satırlık kural dosyası |
+| 02 | İki ajan: `android-dev` yazar, `ui-reviewer` yalnızca kontrol eder |
+| 03 | İzinler (commit ve push yasak) ve biçim hook'u (`spotlessApply`) |
+| 04 | Özellik: kartı paylaş. Prompt → plan → onay → yazan ajan → kontrol eden ajan → fark |
+| 05 | Kaydedilenler'de geri al ve kısayol: iki alt ajan paralel |
+
+- **Ekran kayıtları ve notlar:** [`docs/workshop/`](docs/workshop/README.md) (17 kayıt)
+- **Prompt'ların tam metni:** [`docs/ROADMAP.md`](docs/ROADMAP.md)
+
+<p align="center">
+  <img src="docs/workshop/screenshots/16-share-diff-once.png" alt="Öneri kartı, değişiklikten önce" width="30%">
+  &nbsp;&nbsp;
+  <img src="docs/workshop/screenshots/16-share-diff-sonra.png" alt="Öneri kartı, paylaş düğmesi eklendikten sonra" width="30%">
+</p>
+<p align="center"><sub>Workshop'ta eklenen paylaş düğmesi: önce · sonra</sub></p>
+
 ## Belgeler
 
 | Belge | İçerik |
 |---|---|
 | [`docs/PLAN.md`](docs/PLAN.md) | Faz faz ne yapıldı, alınan kararlar |
 | [`docs/napsam-android-prompt.md`](docs/napsam-android-prompt.md) | Spesifikasyon |
+| [`docs/ROADMAP.md`](docs/ROADMAP.md) | Workshop kurulumu ve prompt'ların tam metni |
+| [`docs/workshop/`](docs/workshop/README.md) | Workshop ekran kayıtları ve adım adım notlar |
 | [`docs/RELEASE.md`](docs/RELEASE.md) | Upload anahtarı, Play App Signing, sürüm kontrol listesi, R8 notları |
 | [`docs/CI.md`](docs/CI.md) | İş akışları, sırlar, ilk çalıştırmada bakılacaklar |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | Workshop: ajanları kurmak ve üç özelliği ajanlarla geliştirmek |
