@@ -1,5 +1,6 @@
 package com.kaaneneskpc.napsam.feature.home
 
+import android.content.Intent
 import androidx.activity.compose.ReportDrawnWhen
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -32,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.pluralStringResource
@@ -57,6 +59,7 @@ import com.kaaneneskpc.napsam.core.designsystem.component.RefineToggle
 import com.kaaneneskpc.napsam.core.designsystem.component.StageHeader
 import com.kaaneneskpc.napsam.core.designsystem.component.ValuePropCard
 import com.kaaneneskpc.napsam.core.designsystem.theme.NapsamTheme
+import com.kaaneneskpc.napsam.core.model.Suggestion
 import com.kaaneneskpc.napsam.core.ui.SuggestionCard
 
 private const val CARD_ENTER_MS = 260
@@ -372,6 +375,25 @@ private fun CardSection(
 ) {
     val offset = with(LocalDensity.current) { CardEnterOffset.roundToPx() }
     // Kart geçişi ~260 ms (web `cardIn`): yalnızca yeni öneri geldiğinde, önceki kart beklemeden kalkar.
+    val fallbackTitle = stringResource(com.kaaneneskpc.napsam.core.ui.R.string.card_fallback_title)
+    val context = LocalContext.current
+    val onShare: ((Suggestion) -> Unit) = { sug ->
+        val text = buildString {
+            append(sug.title)
+            append("\n\n")
+            sug.steps.forEachIndexed { index, step ->
+                append("${index + 1}. $step\n")
+            }
+            append("\n")
+            append("$fallbackTitle: ${sug.fallback}")
+        }
+        val sendIntent = Intent(Intent.ACTION_SEND).apply {
+            putExtra(Intent.EXTRA_TEXT, text)
+            type = "text/plain"
+        }
+        context.startActivity(Intent.createChooser(sendIntent, null))
+    }
+
     AnimatedContent(
         targetState = state.suggestion,
         contentKey = { it?.slug },
@@ -390,6 +412,7 @@ private fun CardSection(
                 onCommit = onCommit,
                 onAnotherIdea = onAnotherIdea,
                 onSaveToggle = onSaveToggle,
+                onShare = { onShare(suggestion) },
             )
         }
     }

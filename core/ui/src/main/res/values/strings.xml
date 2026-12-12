@@ -43,6 +43,7 @@
     <string name="card_fallback_title">Olmazsa alternatifi</string>
     <string name="card_commit">Tamam, yapıyorum</string>
     <string name="card_another_idea">Başka fikir</string>
+    <string name="card_share">Paylaş</string>
     <string name="card_save">Kaydet</string>
     <string name="card_unsave">Kayıttan çıkar</string>
 </resources>

@@ -14,6 +14,7 @@ import androidx.compose.ui.semantics.semantics
 import com.kaaneneskpc.napsam.core.designsystem.component.CardActions
 import com.kaaneneskpc.napsam.core.designsystem.component.CardBand
 import com.kaaneneskpc.napsam.core.designsystem.component.FallbackBlock
+import com.kaaneneskpc.napsam.core.designsystem.component.NapsamActionIconButton
 import com.kaaneneskpc.napsam.core.designsystem.component.NapsamBadge
 import com.kaaneneskpc.napsam.core.designsystem.component.NapsamCard
 import com.kaaneneskpc.napsam.core.designsystem.component.NapsamCommitButton
@@ -40,6 +41,7 @@ fun SuggestionCard(
     onAnotherIdea: () -> Unit,
     onSaveToggle: () -> Unit,
     modifier: Modifier = Modifier,
+    onShare: (() -> Unit)? = null,
 ) {
     val resources = LocalResources.current
     val badges = remember(suggestion, resources) { suggestion.badges().toTexts(resources) }
@@ -103,6 +105,15 @@ fun SuggestionCard(
                         checkedIcon = NapsamIcons.HeartFilled,
                         contentDescription = stringResource(if (saved) R.string.card_unsave else R.string.card_save),
                     )
+                },
+                share = onShare?.let { shareAction ->
+                    {
+                        NapsamActionIconButton(
+                            icon = NapsamIcons.Share,
+                            contentDescription = stringResource(R.string.card_share),
+                            onClick = shareAction,
+                        )
+                    }
                 },
             )
         }
